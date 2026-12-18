@@ -44,3 +44,19 @@ Tear everything down when you are not using it:
 ```powershell
 terraform destroy
 ```
+
+## Local development and tests
+
+Transformation logic lives in `transforms/` as pure PySpark functions, so it can be
+unit tested locally and reused unchanged in AWS Glue.
+
+Requirements: Python 3.11 (matches Glue 5.0) and Java 17.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+$env:PYSPARK_PYTHON = (Get-Command python).Source
+$env:PYSPARK_DRIVER_PYTHON = $env:PYSPARK_PYTHON
+pytest
+```

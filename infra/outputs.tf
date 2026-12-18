@@ -31,3 +31,8 @@ output "db_secret_arn" {
   description = "Secrets Manager ARN holding the database username and password"
   value       = aws_db_instance.source.master_user_secret[0].secret_arn
 }
+
+output "glue_job_name" {
+  description = "Name of the bronze ingestion Glue job"
+  value       = aws_glue_job.bronze_ingest.name
+}

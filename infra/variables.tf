@@ -26,3 +26,9 @@ variable "db_instance_class" {
   type        = string
   default     = "db.t4g.micro"
 }
+
+variable "enable_vpc_endpoints" {
+  description = "Create the interface VPC endpoints Glue needs (~$21/month while they exist). Set false when idle."
+  type        = bool
+  default     = true
+}

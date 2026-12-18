@@ -1,0 +1,38 @@
+{
+  "label": "before",
+  "row_counts": {
+    "premium_payments": 2080479,
+    "claims": 209066
+  },
+  "queries": {
+    "Q1 customer claims lookup": {
+      "median_ms": 168.046,
+      "shared_buffers_read": 3427,
+      "scans": [
+        "Seq Scan on claims",
+        "Seq Scan on policies"
+      ]
+    },
+    "Q2 payment history (last 12)": {
+      "median_ms": 295.29,
+      "shared_buffers_read": 19920,
+      "scans": [
+        "Seq Scan on premium_payments"
+      ]
+    },
+    "Q3 incremental extract (last day)": {
+      "median_ms": 140.014,
+      "shared_buffers_read": 3244,
+      "scans": [
+        "Seq Scan on claims"
+      ]
+    },
+    "Q4 open claims queue": {
+      "median_ms": 152.64,
+      "shared_buffers_read": 3318,
+      "scans": [
+        "Seq Scan on claims"
+      ]
+    }
+  }
+}

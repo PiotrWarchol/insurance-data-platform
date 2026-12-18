@@ -68,11 +68,35 @@ def random_date(start: date, end: date) -> date:
 
 
 def get_connection() -> psycopg.Connection:
-    """Read credentials from Secrets Manager and open an SSL connection."""
+    """
+    Open a database connection.
+
+    AWS (default): credentials come from Secrets Manager over SSL.
+    Local testing: set DB_USER (and optionally DB_PASSWORD, DB_PORT, DB_SSLMODE)
+    to connect to a local PostgreSQL without AWS.
+    """
     host = os.environ.get("DB_HOST")
+    if not host:
+        sys.exit("Set DB_HOST first (see the docstring at the top of this file).")
+
+    common = {
+        "host": host,
+        "port": int(os.environ.get("DB_PORT", "5432")),
+        "dbname": os.environ.get("DB_NAME", "insurance"),
+        "connect_timeout": 15,
+    }
+
+    if os.environ.get("DB_USER"):  # local mode
+        return psycopg.connect(
+            user=os.environ["DB_USER"],
+            password=os.environ.get("DB_PASSWORD", ""),
+            sslmode=os.environ.get("DB_SSLMODE", "prefer"),
+            **common,
+        )
+
     secret_arn = os.environ.get("DB_SECRET_ARN")
-    if not host or not secret_arn:
-        sys.exit("Set DB_HOST and DB_SECRET_ARN first (see the docstring at the top of this file).")
+    if not secret_arn:
+        sys.exit("Set DB_SECRET_ARN (AWS) or DB_USER (local database).")
 
     session = boto3.Session(
         profile_name=os.environ.get("AWS_PROFILE", "piotr-dev"),
@@ -82,13 +106,7 @@ def get_connection() -> psycopg.Connection:
         session.client("secretsmanager").get_secret_value(SecretId=secret_arn)["SecretString"]
     )
     return psycopg.connect(
-        host=host,
-        port=5432,
-        dbname=os.environ.get("DB_NAME", "insurance"),
-        user=secret["username"],
-        password=secret["password"],
-        sslmode="require",
-        connect_timeout=15,
+        user=secret["username"], password=secret["password"], sslmode="require", **common
     )
 
 

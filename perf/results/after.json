@@ -1,0 +1,40 @@
+{
+  "label": "after",
+  "row_counts": {
+    "premium_payments": 2080479,
+    "claims": 209066
+  },
+  "queries": {
+    "Q1 customer claims lookup": {
+      "median_ms": 0.26,
+      "shared_buffers_read": 100,
+      "scans": [
+        "Index Scan on policies using idx_policies_policyholder_id",
+        "Bitmap Heap Scan on claims",
+        "Bitmap Index Scan using idx_claims_policy_id"
+      ]
+    },
+    "Q2 payment history (last 12)": {
+      "median_ms": 0.046,
+      "shared_buffers_read": 5,
+      "scans": [
+        "Index Scan on premium_payments using idx_payments_policy_date"
+      ]
+    },
+    "Q3 incremental extract (last day)": {
+      "median_ms": 0.96,
+      "shared_buffers_read": 545,
+      "scans": [
+        "Bitmap Heap Scan on claims",
+        "Bitmap Index Scan using idx_claims_updated_at"
+      ]
+    },
+    "Q4 open claims queue": {
+      "median_ms": 0.106,
+      "shared_buffers_read": 52,
+      "scans": [
+        "Index Scan on claims using idx_claims_open_queue"
+      ]
+    }
+  }
+}

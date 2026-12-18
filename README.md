@@ -1,5 +1,7 @@
 # Insurance Data Platform
 
+[![CI](https://github.com/PiotrWarchol/insurance-data-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/PiotrWarchol/insurance-data-platform/actions/workflows/ci.yml)
+
 An end-to-end AWS data engineering project: synthetic life-insurance policy and claims
 data is migrated from an operational PostgreSQL database into an Apache Iceberg
 lakehouse on S3 using AWS Glue (PySpark), modeled into a star schema, validated with
